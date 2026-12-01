@@ -156,3 +156,34 @@ export const CONTACT_CHANNELS = [
     external: true,
   },
 ];
+
+export const OFF_THE_CLOCK = {
+  title: 'Off the Clock',
+  lead: "When I'm not in the terminal:",
+  items: [
+    {
+      label: 'Currently tinkering with',
+      value: 'Neural networks & automated recon scripts',
+    },
+    {
+      label: 'Fuel',
+      value: 'Strong coffee & late-night coding playlists',
+    },
+    {
+      label: 'Home base',
+      value: 'Kigali, Rwanda',
+    },
+    {
+      label: 'Always down to chat about',
+      value: 'AppSec, Python automation, or new startup ideas',
+    },
+  ],
+  offScreenLabel: 'Off-screen interests',
+  offScreenInterests: ['Basketball', 'Football', 'Card Games', 'Gaming', 'Reading Books'],
+};
+
+export const CASUAL_CONTACT_COPY = {
+  headline: 'Got an idea, a security question, or just want to say hi?',
+  body: "My inbox is always open. Shoot me a message or check out what I'm building on GitHub.",
+};
+

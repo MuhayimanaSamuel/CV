@@ -457,10 +457,12 @@ export function CyberCoreCanvas({
 
         // Subtle pointer & scroll parallax on totem when not orbiting manually
         if (!st.interactiveMode) {
-          const targetRotX = st.pointerY * 0.16;
-          const targetRotY = st.pointerX * 0.25 + st.scrollFactor * Math.PI * 0.85;
+          const targetRotX = st.pointerY * 0.18;
+          const targetRotY = st.pointerX * 0.28 + st.scrollFactor * Math.PI * 1.15;
+          const targetPosY = Math.sin(st.scrollFactor * Math.PI) * 0.35;
           totemGroup.rotation.x = THREE.MathUtils.damp(totemGroup.rotation.x, targetRotX, 4, delta);
           totemGroup.rotation.y = THREE.MathUtils.damp(totemGroup.rotation.y, targetRotY, 4, delta);
+          totemGroup.position.y = THREE.MathUtils.damp(totemGroup.position.y, targetPosY, 4, delta);
         }
 
         // Update orbital instanced nodes
