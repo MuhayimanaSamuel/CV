@@ -68,7 +68,7 @@ export function Portrait3DCard({ src, alt, name, subtitle }: Portrait3DCardProps
             referrerPolicy="no-referrer"
             onError={() => setImgError(true)}
             style={{ transform: 'translateZ(20px)' }}
-            className="w-full h-full min-h-[360px] sm:min-h-[430px] object-contain bg-white"
+            className="w-full h-full min-h-[360px] sm:min-h-[430px] object-cover object-top bg-zinc-900"
           />
         ) : (
           <div className="w-full h-full min-h-[360px] sm:min-h-[430px] flex flex-col items-center justify-center gap-3 p-8 bg-gradient-to-br from-zinc-900 via-[#0E1116] to-blue-950/40 text-zinc-200">

@@ -34,8 +34,8 @@ export const PROFILE = {
     'As Chief Information Security Officer (CISO) at Orlabs Tech Industries, I lead enterprise security strategy, governance, and resilient engineering across modern software infrastructures. Grounded in a strong foundation as a Software Development graduate from APADE secondary school in Kigali, Rwanda, my work bridges executive risk management with hands-on technical execution.',
     'Beyond security leadership and offensive penetration testing with Python, I build data-driven machine learning workflows and production full-stack web applications. Whether auditing critical attack surfaces, modeling complex datasets, or shipping end-to-end React, Next.js, and Node.js systems, my focus remains clear: engineering technology that is secure by design, measurable, and built to scale.',
   ],
-  heroImage: '/assets/aistudio/IMG_20261104_170740_2_f2ad3513.jpg',
-  heroImageAlt: 'Monochrome portrait of Muhayimana Samuel',
+  heroImage: '/assets/aistudio/Classic_Black-and-White_Studio_Portrait_0aa569ec.png',
+  heroImageAlt: 'Monochrome studio portrait of Muhayimana Samuel',
 };
 
 export const SKILL_GROUPS: SkillGroup[] = [
