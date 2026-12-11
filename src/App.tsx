@@ -30,7 +30,7 @@ import { Tilt3DCard } from './components/Tilt3DCard';
 import {
   CASUAL_CONTACT_COPY,
   CONTACT_CHANNELS,
-  FEATURED_PROJECT,
+  FEATURED_PROJECTS,
   OFF_THE_CLOCK,
   PROFILE,
   SKILL_GROUPS,
@@ -85,7 +85,7 @@ export default function App() {
   const [skillFilter, setSkillFilter] = useState<SkillFilter>('all');
   const [activeProject, setActiveProject] = useState<ProjectDetail | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [projectImgError, setProjectImgError] = useState(false);
+  const [projectImgErrors, setProjectImgErrors] = useState<Record<string, boolean>>({});
 
   // 3D Spatial Viewport Controls
   const [inspect3D, setInspect3D] = useState(false);
@@ -485,84 +485,88 @@ export default function App() {
                 </p>
               </div>
 
-              {/* Project 1: VulnSight 3D Showcase Card */}
-              <Tilt3DCard intensity={5}>
-                <article className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-[#0E1116]/95 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-xl">
-                  <div className="lg:col-span-6 relative bg-zinc-900">
-                    <button
-                      type="button"
-                      onClick={() => setActiveProject(FEATURED_PROJECT)}
-                      aria-label="Inspect VulnSight project overview"
-                      className="group block w-full h-full min-h-[260px] lg:min-h-[380px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600"
-                    >
-                      {!projectImgError ? (
-                        <img
-                          src={FEATURED_PROJECT.imageUrl}
-                          alt={FEATURED_PROJECT.imageAlt}
-                          referrerPolicy="no-referrer"
-                          onError={() => setProjectImgError(true)}
-                          className="w-full h-full lg:h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex flex-col items-center justify-center gap-3 p-8 bg-gradient-to-br from-zinc-900 via-[#0E1116] to-blue-950/50 text-zinc-200">
-                          <Shield className="w-12 h-12 text-blue-500" />
-                          <span className="font-display text-xl font-semibold">
-                            {FEATURED_PROJECT.title}
-                          </span>
-                        </div>
-                      )}
-                    </button>
-                  </div>
-
-                  <div className="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between gap-8">
-                    <div className="space-y-4">
-                      <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                        {FEATURED_PROJECT.category}
-                      </div>
-
-                      <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-                        {FEATURED_PROJECT.title}
-                      </h3>
-
-                      <p className="text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-300">
-                        {FEATURED_PROJECT.description}
-                      </p>
-
-                      <ul className="pt-3 space-y-2.5 text-sm text-zinc-700 dark:text-zinc-300">
-                        {FEATURED_PROJECT.capabilities.map((item) => (
-                          <li key={item} className="flex items-start gap-2.5">
-                            <span className="text-blue-600 dark:text-blue-400 font-mono text-xs mt-1">
-                              —
-                            </span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="pt-6 border-t border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center gap-4">
-                      <a
-                        href={FEATURED_PROJECT.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                      >
-                        <Github className="w-4 h-4" />
-                        <span>View GitHub Repository</span>
-                        <ArrowUpRight className="w-4 h-4" />
-                      </a>
-
+              {/* Featured Project 3D Showcase Cards */}
+              {FEATURED_PROJECTS.map((project) => (
+                <Tilt3DCard key={project.id} intensity={5}>
+                  <article className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-[#0E1116]/95 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-xl">
+                    <div className="lg:col-span-6 relative bg-zinc-900">
                       <button
                         type="button"
-                        onClick={() => setActiveProject(FEATURED_PROJECT)}
-                        className="no-print inline-flex items-center justify-center px-4 py-2.5 text-sm font-medium text-zinc-700 dark:text-zinc-200 border border-zinc-300 dark:border-zinc-700 hover:border-zinc-400 dark:hover:border-zinc-600 rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                        onClick={() => setActiveProject(project)}
+                        aria-label={`Inspect ${project.title} project overview`}
+                        className="group block w-full h-full min-h-[260px] lg:min-h-[380px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600"
                       >
-                        Architecture Brief
+                        {!projectImgErrors[project.id] ? (
+                          <img
+                            src={project.imageUrl}
+                            alt={project.imageAlt}
+                            referrerPolicy="no-referrer"
+                            onError={() =>
+                              setProjectImgErrors((prev) => ({ ...prev, [project.id]: true }))
+                            }
+                            className="w-full h-full lg:h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex flex-col items-center justify-center gap-3 p-8 bg-gradient-to-br from-zinc-900 via-[#0E1116] to-blue-950/50 text-zinc-200">
+                            <Shield className="w-12 h-12 text-blue-500" />
+                            <span className="font-display text-xl font-semibold">
+                              {project.title}
+                            </span>
+                          </div>
+                        )}
                       </button>
                     </div>
-                  </div>
-                </article>
-              </Tilt3DCard>
+
+                    <div className="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between gap-8">
+                      <div className="space-y-4">
+                        <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                          {project.category}
+                        </div>
+
+                        <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+                          {project.title}
+                        </h3>
+
+                        <p className="text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-300">
+                          {project.description}
+                        </p>
+
+                        <ul className="pt-3 space-y-2.5 text-sm text-zinc-700 dark:text-zinc-300">
+                          {project.capabilities.map((item) => (
+                            <li key={item} className="flex items-start gap-2.5">
+                              <span className="text-blue-600 dark:text-blue-400 font-mono text-xs mt-1">
+                                —
+                              </span>
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="pt-6 border-t border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center gap-4">
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                        >
+                          <Github className="w-4 h-4" />
+                          <span>View GitHub Repository</span>
+                          <ArrowUpRight className="w-4 h-4" />
+                        </a>
+
+                        <button
+                          type="button"
+                          onClick={() => setActiveProject(project)}
+                          className="no-print inline-flex items-center justify-center px-4 py-2.5 text-sm font-medium text-zinc-700 dark:text-zinc-200 border border-zinc-300 dark:border-zinc-700 hover:border-zinc-400 dark:hover:border-zinc-600 rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                        >
+                          Architecture Brief
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                </Tilt3DCard>
+              ))}
 
               {/* More Projects Coming Soon 3D Card */}
               <Tilt3DCard intensity={4}>

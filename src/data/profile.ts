@@ -102,10 +102,32 @@ export const FEATURED_PROJECT: ProjectDetail = {
   ],
   stack: ['Python', 'Cybersecurity', 'Penetration Testing', 'Vulnerability Assessment'],
   repoUrl: 'https://github.com/MuhayimanaSamuel/vulnsight',
-  imageUrl: '/src/assets/images/project_vulnsight_visual_1796112485609.jpg',
+  imageUrl: '/src/assets/images/project_vulnsight_preview_1796988878014.jpg',
   imageAlt:
-    'Technical dark studio visualization representing VulnSight vulnerability assessment architecture',
+    'VulnSight vulnerability assessment dashboard displaying target scan progress, severity metrics, service port inspection, and reconnaissance logs',
 };
+
+export const KORYNX_PROJECT: ProjectDetail = {
+  id: 'korynx',
+  title: 'KORYNX',
+  category: 'Full-Stack · Project Management · Real-Time Collaboration',
+  description:
+    'A collaborative project management and real-time Kanban workspace application designed to help teams organize tasks, track sprint progress, and coordinate workflows smoothly across shared boards.',
+  architectureSummary:
+    'KORYNX enables teams to plan, prioritize, and deliver work through responsive Kanban boards with instant updates and live team presence—providing a streamlined workspace for day-to-day task coordination and progress tracking.',
+  capabilities: [
+    'Interactive drag-and-drop Kanban boards for task and sprint tracking',
+    'Live team presence and real-time board updates across collaborators',
+    'Structured workspace organization with configurable team permissions',
+  ],
+  stack: ['Full-Stack', 'Project Management', 'Real-Time Collaboration', 'Kanban Workflows'],
+  repoUrl: 'https://github.com/MuhayimanaSamuel/KORYNX',
+  imageUrl: '/src/assets/images/project_korynx_preview_1796988881088.jpg',
+  imageAlt:
+    'KORYNX collaborative Kanban workspace displaying drag-and-drop task columns, progress tracking, and live team presence',
+};
+
+export const FEATURED_PROJECTS: ProjectDetail[] = [FEATURED_PROJECT, KORYNX_PROJECT];
 
 export const UPCOMING_INITIATIVES = [
   {
